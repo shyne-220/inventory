@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-box">
+            <h2>Shop Login</h2>
+            <input type="text" id="username" placeholder="Username (admin)">
+            <input type="password" id="password" placeholder="Password (admin)">
+            <button class="btn" style="width:100%" onclick="login()">Login</button>
+            <p id="login-error" style="color:red; display:none; font-size:14px;">Invalid credentials</p>
+        </div>
+    </div>
+
+    <nav class="sidebar" id="sidebar">
+        <h2>Inventory Management</h2>
+        <button onclick="showSection('dashboard')">Dashboard</button>
+        <button onclick="showSection('sales')">Sales Interface</button>
+        <button onclick="showSection('inventory')">Inventory</button>
+        <button onclick="showSection('suppliers')">Suppliers</button>
+        <button onclick="showSection('reports')">Reports</button>
+        <button onclick="logout()" style="margin-top:auto; background:#c0392b;">Logout</button>
+    </nav>
+
+    <div class="main-content" id="main-content">
+        
+        <div id="dashboard" class="section active">
+            <h1>Dashboard</h1>
+            <div class="card-container">
+                <div class="card">
+                    <h3>Total Sales (Today)</h3>
+                    <p id="dash-total-sales">GH₵ 0.00</p>
+                </div>
+                <div class="card">
+                    <h3>Items in Stock</h3>
+                    <p id="dash-stock-count">0</p>
+                </div>
+                <div class="card" style="border-left-color: var(--danger);">
+                    <h3>Low Stock Alerts</h3>
+                    <p id="dash-low-stock">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="sales" class="section">
+            <h1>New Sale</h1>
+            <div class="form-group">
+                <label>Select Product:</label>
+                <select id="sale-product" style="width:100%"></select>
+                
+                <label>Quantity:</label>
+                <input type="number" id="sale-qty" style="width:100%" value="1" min="1">
+                
+                <h3>Total: GH₵ <span id="sale-total">0.00</span></h3>
+                <button class="btn" onclick="processSale()">Save Sale</button>
+            </div>
+        </div>
+
+        <div id="inventory" class="section">
+            <h1>Inventory Management</h1>
+            <div class="form-group">
+                <h3>Add New Item</h3>
+                <input type="text" id="new-prod-name" placeholder="Product Name">
+                <input type="number" id="new-prod-qty" placeholder="Quantity">
+                <input type="number" id="new-prod-price" placeholder="Price (GH₵)">
+                <input type="text" id="new-prod-supplier" placeholder="Supplier Name">
+                <button class="btn" onclick="addProduct()">Add Stock</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price (GH₵)</th>
+                        <th>Qty</th>
+                        <th>Supplier</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="inventory-table"></tbody>
+            </table>
+        </div>
+
+        <div id="suppliers" class="section">
+            <h1>Suppliers</h1>
+            <div class="form-group">
+                <input type="text" id="sup-name" placeholder="Supplier Name">
+                <input type="text" id="sup-contact" placeholder="Contact Info">
+                <button class="btn" onclick="addSupplier()">Add Supplier</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Contact</th>
+                        <th>Products Supplied</th>
+                    </tr>
+                </thead>
+                <tbody id="supplier-table"></tbody>
+            </table>
+        </div>
+
+        <div id="reports" class="section">
+            <h1>Reports</h1>
+            <div class="card">
+                <h3>Sales Log</h3>
+                <button class="btn" onclick="window.print()">Print Report</button>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Total (GH₵)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sales-log-table"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
